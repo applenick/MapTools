@@ -10,20 +10,15 @@
 </description>
 
 	<properties>
-		<maven.compiler.source>1.8</maven.compiler.source>
-		<maven.compiler.target>1.8</maven.compiler.target>
+		<maven.compiler.release>25</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.author>applenick</project.author>
 	</properties>
 
 	<repositories>
 		<repository>
-			<id>jitpack.io</id>
-			<url>https://jitpack.io</url>
-		</repository>
-		<repository>
-			<id>spigot-repo</id>
-			<url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
+			<id>pgm-repo-snapshots</id>
+			<url>https://repo.pgm.fyi/snapshots</url>
 		</repository>
 		<repository>
 			<id>aikar</id>
@@ -32,7 +27,7 @@
 	</repositories>
 
 	<dependencies>
-		<!-- SportBukkit 1.8 -->
+		<!-- SportPaper 1.8 -->
 		<dependency>
 			<groupId>app.ashcon</groupId>
 			<artifactId>sportpaper</artifactId>
@@ -43,13 +38,13 @@
 		<dependency>
 			<groupId>co.aikar</groupId>
 			<artifactId>acf-bukkit</artifactId>
-			<version>0.5.0-SNAPSHOT</version>
+			<version>0.5.1-SNAPSHOT</version>
 		</dependency>
 		<!-- Adventure -->
 		<dependency>
 			<groupId>net.kyori</groupId>
 			<artifactId>adventure-platform-bukkit</artifactId>
-			<version>4.0.0-SNAPSHOT</version>
+			<version>4.4.1</version>
 		</dependency>
 	</dependencies>
 
@@ -67,7 +62,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.8.1</version>
+				<version>3.15.0</version>
 				<configuration>
 					<compilerArgs>
 						<arg>-parameters</arg> <!-- Required for aikar/commands to auto generate syntax -->
@@ -77,7 +72,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-shade-plugin</artifactId>
-				<version>3.2.3</version>
+				<version>3.6.2</version>
 				<configuration>
 					<createDependencyReducedPom>false</createDependencyReducedPom>
 					<minimizeJar>true</minimizeJar>
@@ -97,6 +92,14 @@
 					</filters>
 					<relocations>
 						<relocation>
+							<pattern>co.aikar.commands</pattern>
+							<shadedPattern>tc.oc.occ.maptools.lib.acf</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>co.aikar.locales</pattern>
+							<shadedPattern>tc.oc.occ.maptools.lib.locales</shadedPattern>
+						</relocation>
+						<relocation>
 							<pattern>net.kyori</pattern>
 							<shadedPattern>tc.oc.occ.maptools.lib.net.kyori</shadedPattern>
 						</relocation>
@@ -114,9 +117,9 @@
 
 			<!-- Validates that code is properly formatted with Google's code style -->
 			<plugin>
-				<groupId>com.coveo</groupId>
+				<groupId>com.spotify.fmt</groupId>
 				<artifactId>fmt-maven-plugin</artifactId>
-				<version>2.9</version>
+				<version>2.29</version>
 				<configuration>
 					<style>google</style>
 				</configuration>
